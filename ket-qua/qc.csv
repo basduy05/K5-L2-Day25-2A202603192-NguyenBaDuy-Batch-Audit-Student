@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p16,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,OK,,"pp_id=651; base-ground=-0.11m, lwh=1.98x0.77x1.83m (137 diem)"
+lo1,s01f59,p34,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E2,nhe,pp_id=534; base-ground=+0.36m (43 diem)
+lo1,s03f49,p11,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E2,nhe,pp_id=596; base-ground=+0.36m (35 diem)
+lo1,s03f49,p17,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,OK,,pp_id=65; lwh=3.75x1.77x1.50m (13 diem)
+lo1,s04f15,p5,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,OK,,pp_id=391; lwh=4.68x1.80x2.06m (66 diem)
+lo1,s04f15,p13,Car,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,OK,,"pp_id=678; base-ground=+0.13m, lwh=3.50x1.60x1.45m (49 diem)"
+lo1,s05f39,p13,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E2,chinh,pp_id=193; base-ground=+0.74m (67 diem)
+lo1,s05f39,p30,Cyclist,071ef9da5f90c117cc05e6ddf15e5e4d6b6621df9c24794c20e8e6989ddae797,P1,E2,chinh,pp_id=531; base-ground=+0.53m (84 diem)
+lo2,s01f05,p5,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E3,chinh,lwh=2.19x0.76x1.17m ngoai Bang 4.3
+lo2,s01f05,p9,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"base-ground=+0.10m, lwh=3.93x1.93x1.99m (158 diem)"
+lo2,s01f05,p21,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"base-ground=+0.17m, lwh=0.75x0.70x1.63m (22 diem)"
+lo2,s01f44,p7,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"base-ground=-0.06m, lwh=4.03x1.91x1.47m (94 diem)"
+lo2,s01f44,p32,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,lwh=4.29x1.72x1.42m (59 diem)
+lo2,s02f22,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"base-ground=+0.18m, lwh=4.14x1.82x1.36m (255 diem)"
+lo2,s02f22,p11,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"base-ground=-0.09m, lwh=4.42x1.82x1.73m (10 diem)"
+lo2,s04f12,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"base-ground=+0.12m, lwh=4.53x1.63x1.41m (866 diem)"
+lo2,s04f12,p22,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,"base-ground=+0.22m, lwh=4.35x2.12x1.60m (424 diem)"
+lo3,s01f33,p8,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"lwh=(4.26,1.73,1.49), dz=-0.13m, 237 pts"
+lo3,s01f33,p17,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E2,chinh,pp_id=390; base-ground=-0.78m (35 diem)
+lo3,s01f33,p19,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"lwh=(4.05,1.74,1.55), dz=-0.07m, 23 pts"
+lo3,s01f33,p23,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"lwh=(1.88,0.65,1.62), dz=+0.11m, 126 pts"
+lo3,s01f33,p29,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E2,chinh,dz_ground=-0.49m
+lo3,s03f45,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E6,chinh,pp_id=726; chi co 2 diem LiDAR (<5)
+lo3,s03f45,p14,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E2,chinh,dz_ground=-0.40m
+lo3,s04f59,p9,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"lwh=(1.95,0.67,1.73), dz=+0.09m, 137 pts"
+lo3,s05f12,p29,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E2,chinh,dz_ground=+0.67m
+lo3,s05f24,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,pp_id=681; lwh=3.23x1.66x1.53m (42 diem)
+lo3,s05f24,p8,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,"lwh=(3.74,1.64,1.54), dz=+0.17m, 17 pts"
+lo4,s02f27,p24,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,OK,,pp_id=445; lwh=4.34x1.84x1.51m (43 diem)
+lo4,s03f52,p8,Cyclist,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,E2,nhe,pp_id=505; base-ground=+0.37m (36 diem)
+lo4,s03f52,p12,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,OK,,"pp_id=706; base-ground=+0.15m, lwh=4.52x1.90x1.55m (110 diem)"
+lo4,s03f52,p20,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,OK,,"pp_id=917; base-ground=-0.17m, lwh=4.24x1.76x1.48m (189 diem)"
+lo4,s03f52,p40,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,OK,,"pp_id=482; base-ground=+0.05m, lwh=4.16x1.71x1.45m (114 diem)"
+lo4,s04f07,p2,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,OK,,"pp_id=698; base-ground=+0.06m, lwh=3.74x1.67x1.44m (262 diem)"
+lo4,s04f07,p3,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,E2,nhe,pp_id=192; base-ground=+0.42m (52 diem)
+lo4,s04f07,p7,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,OK,,"pp_id=79; base-ground=-0.03m, lwh=4.09x1.72x1.44m (61 diem)"
+lo4,s04f27,p5,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,OK,,"pp_id=308; base-ground=+0.13m, lwh=3.62x1.87x1.40m (205 diem)"
+lo4,s05f09,p4,Car,7376ef2e15576f4aee69d553592818a448d3c2bb88235f9c0604eb13c8067ccd,P2,OK,,"pp_id=673; base-ground=-0.08m, lwh=4.22x1.75x1.63m (32 diem)"
+lo5,s01f18,p19,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E2,nhe,pp_id=234; base-ground=-0.34m (63 diem)
+lo5,s01f40,p4,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E2,chinh,pp_id=56; base-ground=-0.58m (13 diem)
+lo5,s01f40,p19,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,OK,,"pp_id=529; base-ground=-0.13m, lwh=4.53x1.74x1.49m (208 diem)"
+lo5,s02f33,p21,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,OK,,"pp_id=840; base-ground=+0.26m, lwh=4.58x1.94x1.81m (87 diem)"
+lo5,s04f58,p10,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,OK,,"pp_id=560; base-ground=+0.01m, lwh=1.85x0.76x1.76m (55 diem)"
+lo5,s05f19,p1,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,OK,,"pp_id=907; base-ground=+0.26m, lwh=4.57x1.82x1.65m (191 diem)"
+lo5,s05f19,p3,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,OK,,"pp_id=827; base-ground=+0.04m, lwh=4.08x1.73x1.41m (436 diem)"
+lo5,s05f19,p12,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,OK,,pp_id=269; lwh=4.04x1.72x1.54m (16 diem)
+lo5,s05f19,p17,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E2,nhe,pp_id=680; base-ground=+0.49m (867 diem)
+lo5,s05f19,p27,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P3,E2,nhe,pp_id=852; base-ground=+0.41m (296 diem)
+lo6,s01f56,p18,Cyclist,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,E2,chinh,pp_id=350; day box cao hon mat dat +0.85m (59 diem)
+lo6,s02f34,p1,Car,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,OK,,pp_id=303; 48 diem; kich thuoc 4.43x1.92x1.49 dat Bang 4.3
+lo6,s02f34,p5,Pedestrian,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,E2,nhe,pp_id=268; day box cao hon mat dat +0.44m (14 diem)
+lo6,s02f34,p10,Cyclist,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,E2,nhe,pp_id=468; day box thap hon mat dat -0.34m (61 diem)
+lo6,s02f34,p20,Car,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,E2,nhe,pp_id=591; day box cao hon mat dat +0.46m (101 diem)
+lo6,s03f57,p14,Car,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,E2,chinh,pp_id=304; day box chim duoi mat dat -0.64m (34 diem)
+lo6,s03f57,p20,Car,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,OK,,pp_id=387; base-ground=-0.06m (17 diem)
+lo6,s03f57,p28,Car,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,E2,nhe,pp_id=758; day box thap hon mat dat -0.31m (123 diem)
+lo6,s03f57,p38,Car,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,OK,,pp_id=554; base-ground=+0.19m (39 diem)
+lo6,s04f47,p1,Car,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,E2,nhe,pp_id=875; day box cao hon mat dat +0.45m (216 diem)
+lo6,s04f47,p9,Car,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,OK,,pp_id=364; base-ground=0.00m (137 diem)
+lo6,s05f41,p18,Car,19443d11f4a52d71482d7ce55e13e19a673c077aecd57b76dc3ee4e5270ae0f9,P4,OK,,pp_id=584; base-ground=+0.16m (124 diem)

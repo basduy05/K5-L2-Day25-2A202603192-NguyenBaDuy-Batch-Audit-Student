@@ -19,21 +19,21 @@ Lệnh đã chạy:
 
 ```powershell
 python -X utf8 scripts/prelabel.py cost local/t1_pre.csv local/day24_v1.csv --frame s04f00
-python -X utf8 scripts/prelabel.py cost local/t1_pre.csv local/t1_final_v4.csv --frame s04f00
-python -X utf8 scripts/prelabel.py cost local/t1_final_v4.csv local/day24_v1.csv --frame s04f00
+python -X utf8 scripts/prelabel.py cost local/t1_pre.csv local/t1_final_v2.csv --frame s04f00
+python -X utf8 scripts/prelabel.py cost local/t1_final_v2.csv local/day24_v1.csv --frame s04f00
 ```
 
 | So sánh | Giữ nguyên | Sửa | Xóa | Thêm | Công sửa (0,3·xóa + 1·thêm + 0,5·sửa) |
 | --- | ---: | ---: | ---: | ---: | --- |
-| pre-label → bản sửa T1 v4 | 10 | 3 | 2 | 1 | 3,1 |
+| pre-label → bản sửa T1 v2 | 10 | 3 | 2 | 1 | 3,1 |
 | pre-label → v1 Day24 tìm được | 10 | 3 | 2 | 6 | 8,1 |
-| bản sửa T1 v4 → v1 Day24 | 12 | 2 | 0 | 5 | 6,0 |
+| bản sửa T1 v2 → v1 Day24 | 12 | 2 | 0 | 5 | 6,0 |
 
 Ở phép so sánh đã đo: 15 box pre-label, 19 box v1 trong frame; công vẽ mới theo bộ v1 là 19. Công đối chiếu 8,1 tương ứng tiết kiệm `1 − 8,1/19 ≈ 57,4%`. Đây là số đo so với bản v1 ứng viên, chưa phải công thao tác thực tế của lượt T1 và không phải accuracy.
 
 Trong phép tính này, “giữ nguyên” nghĩa là không vượt ngưỡng sửa về class/tâm/yaw/kích thước của bộ đo; hai box vẫn có thể khác nhẹ. Công thức không tính sửa occluded, nên cần ghi E8 riêng trong quan sát và không suy ra 10 box đó hoàn toàn đúng.
 
-Sau lượt sửa, công còn lại so với cùng bộ v1 ứng viên giảm từ 8,1 xuống 6,0, giảm 2,1 đơn vị. Công đối chiếu pre-label → T1 v4 là 3,1; so với vẽ mới 14 box của chính bản này, tỷ lệ tiết kiệm do lệnh cost trả là 77,9%. Đây là chỉ số công sửa quy ước, không phải thời gian thao tác đo bằng đồng hồ hoặc accuracy. Không kết luận v1 đúng hoàn toàn từ mức giảm này.
+Sau lượt sửa, công còn lại so với cùng bộ v1 ứng viên giảm từ 8,1 xuống 6,0, giảm 2,1 đơn vị. Công đối chiếu pre-label → T1 v2 là 3,1; so với vẽ mới 14 box của chính bản này, tỷ lệ tiết kiệm do lệnh cost trả là 77,9%. Đây là chỉ số công sửa quy ước, không phải thời gian thao tác đo bằng đồng hồ hoặc accuracy. Không kết luận v1 đúng hoàn toàn từ mức giảm này.
 
 ## Thay đổi thực tế đã lưu trên CVAT
 

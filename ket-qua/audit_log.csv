@@ -1,1 +1,9 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo3,s01f33,p3,Cyclist,3,P4,Y,E6,chinh,box,N,pp_id=439; xem camera la cai cay (box ma) khong phai Cyclist nguoc huong
+lo3,s01f33,p23,Cyclist,3,P4,Y,OK,,box,N,pp_id=802; xem camera xac nhan dung huong di chuyen
+lo3,s03f45,p3,Cyclist,3,P4,Y,OK,,box,N,pp_id=957; xem camera xac nhan dung huong di chuyen
+lo5,s01f40,p21,Cyclist,2,P4,Y,OK,,box,N,pp_id=590; vi tri do cao kich thuoc va huong deu khop binh thuong
+lo5,s01f40,p18,Car,2,P4,Y,OK,,box,N,pp_id=491; box khop binh thuong xac nhan lo5 sach
+lo5,s05f19,p23,Cyclist,2,P4,Y,OK,,box,N,pp_id=207; box khop binh thuong xac nhan lo5 sach
+lo6,s01f43,p9,Car,3,P4,Y,E6,chinh,box,N,pp_id=215 (task 73 sau sua); box thua 0 diem LiDAR (ghi TK-03)
+lo6,s01f43,p15,Cyclist,3,P4,Y,E2,nhe,box,N,pp_id=780 (task 73 sau sua); da so box lo6 da ha sat mat dat chi con vai box lo lung le (ghi TK-03)

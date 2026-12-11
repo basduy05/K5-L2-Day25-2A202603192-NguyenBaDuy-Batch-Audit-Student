@@ -1,0 +1,81 @@
+{
+  "group": "T005",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "all",
+      "fix": {
+        "dx": -0.4,
+        "dy": 0.35
+      },
+      "evidence": "world_shift_xy_cyclist=0.415m (bias=[-0.141,+0.390], n=69) va Car=0.304m (n=141); sau sua --dx -0.40 --dy 0.35 giam con 0.060m (Cyclist) va 0.118m (Car), diem LiDAR trong box tang +45% (Car) va +73% (Cyclist)",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 0,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "khong vuot nguong o ca 4 quy tac (Car median 4.39x1.83x1.56m, base=-1.75m, base-ground=+0.079m, world_shift_xy_cyclist=0.08m)",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "khong vuot nguong (Car 4.02x1.74x1.50m, base=-1.72m, world_shift=0.06m); nghi L-YAW do 41.2% Cyclist lech >135 deg nhung mo 3 box camera tren CVAT: p3 (pp_id=439) la cay (E6), p23 (802) va p3 (957) deu dung huong -> L-NONE",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 3,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.17,
+        "scale_w": 1.17,
+        "scale_h": 1.17,
+        "keep_base": true
+      },
+      "evidence": "Car (n=135) bi thu nho ~15%: median 3.54x1.49x1.27m, 0.0% trong Bang 4.3; sau sua scale 1.17 (--keep-base) dat 4.14x1.74x1.49m, 60.7% trong Bang 4.3 (tuong duong lo3 60.9%)",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 0,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "sach o moi chi so (Car 4.12x1.74x1.50m, 69.1% trong Bang 4.3, base=-1.62m, world_shift=0.04m, cyclist_opposite=13%); mo 3 box (pp_id 590, 491, 207) tren CVAT deu khop OK",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 3,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "all",
+      "fix": {
+        "dz": -0.48
+      },
+      "evidence": "toan bo lo bay cao ~0.50m: Car base=-1.23m (base-ground=+0.518m, n=128), Cyclist base=-0.89m (+0.555m, n=59); sau sua --dz -0.48 ve Car -1.71m (+0.038m), Cyclist -1.37m (+0.075m), mo task 73 xac nhan het L-Z chi con E6/E2 le cua model",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 2,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

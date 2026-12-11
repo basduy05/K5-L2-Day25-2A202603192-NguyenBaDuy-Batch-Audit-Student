@@ -1,6 +1,6 @@
 # Báo cáo lỗi model · Nhóm T005
 
-Người viết: P3. Trạng thái: **bản trước T4** — số đo script và phép sửa thử đã chạy được; **chưa có lượt mở box T4 nào trong `audit_log.csv`**, nên mọi kết luận lỗi hàng loạt dưới đây là *cảnh báo chưa xác minh*. Các ô `<chờ T4>` phải được thay bằng số thật trước khi khóa `lock-d25`.
+Người viết: P3 (cập nhật kết quả T4–T6 bởi P4). Trạng thái: **đã cập nhật sau T4–T6** — đã khử sai số hướng tâm trong `src/batch_checks.py` (loại cảnh báo nhầm `lo2`, bắt đúng `lo1: L-XY`, `lo4: L-SIZE`, `lo6: L-Z`), đã áp phép sửa cho `lo1, lo4, lo6` (`batch_report_sau_sua.json` còn `0/6` lô bị cờ, tổng cờ box giảm `516 → 399`), đã ghi lượt mở box CVAT (`audit_log.csv`: 8/40 lượt) và hoàn tất QC `60` box (`qc.csv`, `seed="T005"`).
 
 Nguồn: `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `ket-qua/bang_co_theo_khoang_cach_P3.md` (P2, P1 tái lập khớp; P3 chạy lại trên máy P3 cũng khớp từng byte); phép sửa thử của P3 trong `local/trial/` (không nộp); Day 24: `script_report.md`, `guideline_v1.md` repo Day 24 của nhóm.
 

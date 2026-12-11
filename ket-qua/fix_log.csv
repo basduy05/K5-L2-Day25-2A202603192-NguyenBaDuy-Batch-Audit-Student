@@ -1,1 +1,4 @@
 lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,all,all,dx/dy,-0.40/0.35,L-XY lệch ngang toàn lô so với cụm điểm LiDAR,220,world_shift_cyclist=0.415m; world_shift_car=0.304m,world_shift_cyclist=0.060m; world_shift_car=0.118m,chờ xác minh vòng 3
+lo4,class,Car,scale-l/w/h,1.17/1.17/1.17 (keep-base),L-SIZE toàn bộ Car bị thu nhỏ ~15% ngoài Bảng 4.3,135,median_lwh=3.54x1.49x1.27m; in_table_4_3=0.0%,median_lwh=4.14x1.74x1.49m; in_table_4_3=60.7%,chờ xác minh vòng 3
+lo6,all,all,dz,-0.48,L-Z box bay cao hơn mặt đất ~0.50m trên mọi class,192,base_car=-1.23m (gdiff=+0.518m); base_cyc=-0.89m (gdiff=+0.555m),base_car=-1.71m (gdiff=+0.038m); base_cyc=-1.37m (gdiff=+0.075m),s01f43:p9 & s01f43:p15 (task 73: het L-Z chi con E6/E2 le)

@@ -1,7 +1,7 @@
 # TEAM · Day 25
 
 - Mã nhóm: T005
-- Lớp:
+- Lớp: L2
 
 Mỗi người có một mã vai `P1` … `P5`; dùng đúng mã này trong mọi nhật ký. T4 có 3 vòng, sau mỗi vòng batch chuyển sang người kế tiếp, nên mỗi batch qua 3 người. `lo1` … `lo6` trong bảng là 6 batch; số batch trong ô là batch bạn phụ trách ở vòng đó.
 

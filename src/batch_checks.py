@@ -108,39 +108,56 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+def _ang_diff_deg(a, b):
+    diff = abs((a - b + math.pi) % math.tau - math.pi)
+    return math.degrees(diff)
+
+
 def batch_rule_base(lot, ctx):
-    """Kiểm tra L-Z: trung vị đáy box (z - h/2) so với mặt đất quanh box (ctx.ground_z) và REF_BASE."""
+    """L-Z: median box base per class against REF_BASE and local ground_z."""
     evidence, flag = {}, False
+    flagged_classes = []
     for cls, ref in REF_BASE.items():
         group = [b for b in lot if b["label"] == cls]
-        if len(group) < 15:
+        if len(group) < 5:
             continue
         values = [base(b) for b in group]
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
+        med_base = round(statistics.median(values), 3)
+        evidence[f"median_base_{cls.lower()}"] = med_base
+        evidence[f"n_{cls.lower()}"] = len(group)
 
         gdiffs = []
         for b in group:
-            g = ctx.ground_z(b)
-            if g is not None:
-                gdiffs.append(base(b) - g)
-        med_gdiff = round(statistics.median(gdiffs), 3) if len(gdiffs) >= 15 else None
+            gz = ctx.ground_z(b)
+            if gz is not None:
+                gdiffs.append(base(b) - gz)
+        med_gdiff = round(statistics.median(gdiffs), 3) if len(gdiffs) >= 5 else None
         if med_gdiff is not None:
-            evidence[f"median_dz_ground_{cls.lower()}"] = med_gdiff
+            evidence[f"median_base_minus_ground_{cls.lower()}"] = med_gdiff
 
-        if med_gdiff is not None and abs(med_gdiff) > 0.30:
+        # Require both REF_BASE and local ground_z agreement on classes with n >= 10
+        # to avoid false positives from road slope or small-sample Pedestrian noise.
+        if (
+            len(group) >= 10
+            and abs(med_base - ref) > 0.35
+            and med_gdiff is not None
+            and abs(med_gdiff) > 0.35
+        ):
             flag = True
+            flagged_classes.append(cls)
             evidence[f"ref_{cls.lower()}"] = ref
+    if flagged_classes:
+        evidence["flagged_classes"] = flagged_classes
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
 def batch_rule_size(lot, ctx):
-    """Kiểm tra L-SIZE: trung vị (l, w, h) và tỉ lệ box nằm trong Bảng 4.3 theo từng class (n >= 15)."""
+    """L-SIZE: median l/w/h and in-Table-4.3 ratio per class."""
     evidence, flag = {}, False
+    flagged_classes = []
     for cls, bounds in SIZES.items():
         group = [b for b in lot if b["label"] == cls]
-        if len(group) < 15:
+        if len(group) < 5:
             continue
         med_l = round(statistics.median(b["l"] for b in group), 3)
         med_w = round(statistics.median(b["w"] for b in group), 3)
@@ -150,63 +167,77 @@ def batch_rule_size(lot, ctx):
             for b in group
         )
         ratio = round(inside / len(group), 3)
-        evidence[f"median_lwh_{cls.lower()}"] = [med_l, med_w, med_h]
-        evidence[f"in_table_4_3_{cls.lower()}"] = ratio
-        evidence[f"n_{cls.lower()}"] = len(group)
+        key = cls.lower()
+        evidence[f"n_{key}"] = len(group)
+        evidence[f"median_lwh_{key}"] = [med_l, med_w, med_h]
+        evidence[f"in_table_4_3_{key}"] = ratio
 
-        med_out = any(not low <= val <= high for val, (low, high) in zip((med_l, med_w, med_h), bounds))
-        if ratio < 0.35 or med_out:
+        med_out = any(not (low <= m <= high) for m, (low, high) in zip((med_l, med_w, med_h), bounds))
+        if len(group) >= 15 and med_out and ratio < 0.25:
             flag = True
+            flagged_classes.append(cls)
+    if flagged_classes:
+        evidence["flagged_classes"] = flagged_classes
     return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
 
 
 def batch_rule_xy(lot, ctx):
-    """Kiểm tra L-XY: độ lệch có hệ thống giữa tâm điểm LiDAR trong box và tâm box trên mặt phẳng XY (n >= 15)."""
+    """L-XY: radial-bias-cancelled horizontal offset between box center and nearby LiDAR points."""
     evidence, flag = {}, False
-    for cls in SIZES:
+    flagged_classes = []
+    for cls in ("Car", "Cyclist"):
         group = [b for b in lot if b["label"] == cls]
-        if len(group) < 15:
+        if len(group) < 10:
             continue
-        dxs, dys = [], []
+        dx_pos, dx_neg, dy_pos, dy_neg = [], [], [], []
         for b in group:
-            pts = ctx.points_in(b)
-            if len(pts) >= 5:
-                dxs.append(float(np.median(pts[:, 0])) - b["x"])
-                dys.append(float(np.median(pts[:, 1])) - b["y"])
-        if len(dxs) < 15:
+            pts = ctx.points(b["frame"])
+            dx, dy = pts[:, 0] - b["x"], pts[:, 1] - b["y"]
+            c, s = math.cos(b["yaw"]), math.sin(b["yaw"])
+            u = abs(c * dx + s * dy)
+            v = abs(-s * dx + c * dy)
+            mask = (u <= b["l"] / 2 + 1.0) & (v <= b["w"] / 2 + 1.0) & (abs(pts[:, 2] - b["z"]) <= b["h"] / 2)
+            p_near = pts[mask]
+            if len(p_near) < 10:
+                continue
+            mx = float(np.median(p_near[:, 0]) - b["x"])
+            my = float(np.median(p_near[:, 1]) - b["y"])
+            (dx_pos if b["x"] >= 0 else dx_neg).append(mx)
+            (dy_pos if b["y"] >= 0 else dy_neg).append(my)
+        if min(len(dx_pos), len(dx_neg), len(dy_pos), len(dy_neg)) < 5:
             continue
-        med_dx = round(statistics.median(dxs), 3)
-        med_dy = round(statistics.median(dys), 3)
-        shift = round(math.hypot(med_dx, med_dy), 3)
-        evidence[f"med_dx_{cls.lower()}"] = med_dx
-        evidence[f"med_dy_{cls.lower()}"] = med_dy
-        evidence[f"shift_xy_{cls.lower()}"] = shift
-        evidence[f"n_pts_{cls.lower()}"] = len(dxs)
-        if shift > 0.40:
+        bias_x = round((statistics.median(dx_pos) + statistics.median(dx_neg)) / 2, 3)
+        bias_y = round((statistics.median(dy_pos) + statistics.median(dy_neg)) / 2, 3)
+        shift = round(math.hypot(bias_x, bias_y), 3)
+        key = cls.lower()
+        evidence[f"bias_dx_dy_{key}"] = [bias_x, bias_y]
+        evidence[f"world_shift_xy_{key}"] = shift
+        if shift > 0.30:
             flag = True
+            flagged_classes.append(cls)
+    if flagged_classes:
+        evidence["flagged_classes"] = flagged_classes
     return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
 
 
 def batch_rule_yaw(lot, ctx):
-    """Kiểm tra L-YAW: tỉ lệ Cyclist quay ngược (> 135°) so với Car gần nhất trong 8 m."""
-    pairs, reversed_cnt = 0, 0
-    for b in lot:
-        if b["label"] != "Cyclist":
-            continue
-        cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+    """L-YAW: fraction of Cyclist boxes facing opposite (>135 deg) to nearest Car within 8 m."""
+    evidence, flag = {}, False
+    cyclists = [b for b in lot if b["label"] == "Cyclist"]
+    diffs = []
+    for cyc in cyclists:
+        cars = [nb for nb in ctx.neighbors(cyc, 8.0) if nb["label"] == "Car"]
         if not cars:
             continue
-        nearest = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
-        diff = abs((b["yaw"] - nearest["yaw"] + math.pi) % math.tau - math.pi)
-        pairs += 1
-        if diff > math.radians(135):
-            reversed_cnt += 1
-    evidence = {"cyclist_car_pairs": pairs, "cyclist_reversed": reversed_cnt}
-    flag = False
-    if pairs >= 5:
-        ratio = round(reversed_cnt / pairs, 3)
-        evidence["cyclist_reversed_ratio"] = ratio
-        if ratio >= 0.5:
+        nearest = min(cars, key=lambda c: math.hypot(c["x"] - cyc["x"], c["y"] - cyc["y"]))
+        diffs.append(_ang_diff_deg(cyc["yaw"], nearest["yaw"]))
+    evidence["n_cyclist_near_car"] = len(diffs)
+    if len(diffs) >= 5:
+        opp = sum(d > 135.0 for d in diffs)
+        ratio = round(opp / len(diffs), 3)
+        evidence["cyclist_opposite_ratio"] = ratio
+        evidence["cyclist_opposite_count"] = opp
+        if ratio > 0.50:
             flag = True
     return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
@@ -268,17 +299,15 @@ def run(lots):
             for rule_name, rule in box_rules:
                 flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
                              for code in rule(box, ctx))
-        entries, all_evidence = [], {}
+        entries = []
         for rule_name, rule in lot_rules:
             result = rule(boxes, ctx)
             if result.get("type") not in LOT_TYPES or not isinstance(result.get("evidence", {}), dict):
                 raise ValueError(f"{rule_name} trả type ngoài {LOT_TYPES} hoặc evidence không phải dict")
-            ev = result.get("evidence", {})
-            all_evidence.update(ev)
             if result.get("flag"):
                 entries.append({"lot": name, "flag": True, "type": result["type"],
-                                "evidence": ev, "rule": rule_name})
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": all_evidence}])
+                                "evidence": result.get("evidence", {}), "rule": rule_name})
+        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
         table.extend(class_table(name, boxes))
     return report, flags, table
 
