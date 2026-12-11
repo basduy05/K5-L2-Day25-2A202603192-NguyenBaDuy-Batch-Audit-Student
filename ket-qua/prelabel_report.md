@@ -1,8 +1,8 @@
 # Pre-label có tiết kiệm công không · Nhóm T005
 
-**Trạng thái: đã xuất bản sửa T1 và đo đủ ba phép cost; còn điểm cần kiểm trước khi chốt.** P1 thông báo đã sửa, sau đó sửa thêm. Bản bàn giao mới nhất được xuất từ task58/job58 thành `local/t1_final_v3.csv` và `local/t1_final_v3.json`, gồm 14 cuboid trong frame s04f00, nội dung trùng v2. Giữ nguyên các bản xuất trước và pre-label gốc. Bản v3 vẫn chưa bật occluded ở pp_id7/9 như quan sát P1 đã báo.
+**Trạng thái: đã xuất T1 v4, xác nhận lưu che khuất ở pp_id7/9 và đo lại đủ ba phép cost; còn nội dung cần bổ sung trước khi chốt.** Ngày 11/12/2026, sau khi P1 báo đã lưu, đọc lại task58/job58 thành `local/t1_final_v4.csv` và `local/t1_final_v4.json`: 14 cuboid, pp_id7/9 đều occluded=true. So với v3 chỉ đổi hai thuộc tính này; nhãn và hình học giữ nguyên. Giữ các bản xuất trước và pre-label gốc.
 
-Kiểm tra lại khi chuẩn bị bàn giao: đã xuất thêm `local/t1_final_v3.csv/json`; CSV khớp byte với v2 (SHA256 `b3949c89fbfaa8f78cc2cb4e69fafe1cc52bee4476590aafa5ee45c79a33ffbd`). Chạy lại ba cost trên v3 cho cùng kết quả 3,1 / 8,1 / 6,0. Bảng dưới vẫn đúng cho cả v2/v3. pp_id7/9 vẫn occluded=false ở lần xuất này. Khi bàn giao dùng v3; không nhầm với `local/t1_final.csv` là bản xuất đầu.
+Lịch sử: v3 trùng v2, khi đó pp_id7/9 vẫn occluded=false. Bản hiện hành là v4. Ba cost trên v4 vẫn là 3,1 / 8,1 / 6,0 vì bộ đo không tính thuộc tính che khuất; kết quả và lệnh thực chạy lưu tại `local/t1_costs_v4.json`. Chạy lại checks.py: còn 2 cờ E8 ở pp_id3/14, giảm từ 4 cờ ở v3; đây vẫn là cảnh báo cần xem, chưa xác nhận lỗi.
 
 Frame đề xuất: **s04f00**, frame đầu của L1 do P1 phụ trách ở Day24. Frame này không thuộc 36 frame Day25. Pre-label được tái dùng nguyên các box của frame trong `local/pp_L1.json` thuộc repo Day24, chưa chạy inference mới cho Day25.
 
@@ -19,21 +19,21 @@ Lệnh đã chạy:
 
 ```powershell
 python -X utf8 scripts/prelabel.py cost local/t1_pre.csv local/day24_v1.csv --frame s04f00
-python -X utf8 scripts/prelabel.py cost local/t1_pre.csv local/t1_final_v2.csv --frame s04f00
-python -X utf8 scripts/prelabel.py cost local/t1_final_v2.csv local/day24_v1.csv --frame s04f00
+python -X utf8 scripts/prelabel.py cost local/t1_pre.csv local/t1_final_v4.csv --frame s04f00
+python -X utf8 scripts/prelabel.py cost local/t1_final_v4.csv local/day24_v1.csv --frame s04f00
 ```
 
 | So sánh | Giữ nguyên | Sửa | Xóa | Thêm | Công sửa (0,3·xóa + 1·thêm + 0,5·sửa) |
 | --- | ---: | ---: | ---: | ---: | --- |
-| pre-label → bản sửa T1 v2 | 10 | 3 | 2 | 1 | 3,1 |
+| pre-label → bản sửa T1 v4 | 10 | 3 | 2 | 1 | 3,1 |
 | pre-label → v1 Day24 tìm được | 10 | 3 | 2 | 6 | 8,1 |
-| bản sửa T1 v2 → v1 Day24 | 12 | 2 | 0 | 5 | 6,0 |
+| bản sửa T1 v4 → v1 Day24 | 12 | 2 | 0 | 5 | 6,0 |
 
 Ở phép so sánh đã đo: 15 box pre-label, 19 box v1 trong frame; công vẽ mới theo bộ v1 là 19. Công đối chiếu 8,1 tương ứng tiết kiệm `1 − 8,1/19 ≈ 57,4%`. Đây là số đo so với bản v1 ứng viên, chưa phải công thao tác thực tế của lượt T1 và không phải accuracy.
 
 Trong phép tính này, “giữ nguyên” nghĩa là không vượt ngưỡng sửa về class/tâm/yaw/kích thước của bộ đo; hai box vẫn có thể khác nhẹ. Công thức không tính sửa occluded, nên cần ghi E8 riêng trong quan sát và không suy ra 10 box đó hoàn toàn đúng.
 
-Sau lượt sửa, công còn lại so với cùng bộ v1 ứng viên giảm từ 8,1 xuống 6,0, giảm 2,1 đơn vị. Công đối chiếu pre-label → T1 v2 là 3,1; so với vẽ mới 14 box của chính bản này, tỷ lệ tiết kiệm do lệnh cost trả là 77,9%. Đây là chỉ số công sửa quy ước, không phải thời gian thao tác đo bằng đồng hồ hoặc accuracy. Không kết luận v1 đúng hoàn toàn từ mức giảm này.
+Sau lượt sửa, công còn lại so với cùng bộ v1 ứng viên giảm từ 8,1 xuống 6,0, giảm 2,1 đơn vị. Công đối chiếu pre-label → T1 v4 là 3,1; so với vẽ mới 14 box của chính bản này, tỷ lệ tiết kiệm do lệnh cost trả là 77,9%. Đây là chỉ số công sửa quy ước, không phải thời gian thao tác đo bằng đồng hồ hoặc accuracy. Không kết luận v1 đúng hoàn toàn từ mức giảm này.
 
 ## Thay đổi thực tế đã lưu trên CVAT
 
@@ -44,8 +44,8 @@ Các số “xóa 2, thêm 1” trong bảng cost khác số thao tác thật v�
 | pp_id | Thay đổi lưu được | Giới hạn kết luận |
 | --- | --- | --- |
 | 3 | Đáy từ −2,054900 xuống −2,168492 m; h tăng khoảng 0,103266 m | Đã lưu chỉnh hình học; đây là độ dịch đáy, chưa phải số đo sai lệch với nền thật |
-| 7 | Đáy từ −1,619050 xuống −1,783781 m; h tăng khoảng 0,098839 m | Đã lưu chỉnh hình học; occluded vẫn false |
-| 9 | Hình học giữ nguyên; occluded vẫn false | Thuộc tính che khuất P1 mô tả chưa được lưu thành true |
+| 7 | Đáy từ −1,619050 xuống −1,783781 m; h tăng khoảng 0,098839 m; v4 occluded=true | Đã lưu hình học và thuộc tính che khuất theo quan sát P1 |
+| 9 | Hình học giữ nguyên; v4 occluded=true | Đã lưu thuộc tính che khuất theo quan sát P1 |
 | 14 | Cyclist → Pedestrian; kích thước bản v2 khoảng 0,6364 × 0,7144 × 1,8129 m | Không còn cờ E3 theo khoảng Pedestrian; chưa được trợ lý kiểm lại bằng ảnh |
 
 Các tệp xuất chỉ đọc bản đã Save từ CVAT; trợ lý không thay đổi annotation hoặc khôi phục box đã xóa.
@@ -92,6 +92,6 @@ P1 bổ sung rằng thấy đa số box 3D bị lệch nền, được hiểu tr
 
 1. Xác nhận frame/bộ v1 dùng cho T1 với phân công Coach; nếu Coach cấp nguồn khác thì đo lại và giữ nguồn hiện tại trong local.
 2. Task58/job58 đã có 15 pre-label từ gói một frame kiểm CRC và khớp byte nguồn Day24. Giữ ZIP/ảnh trong local, không đưa lên fork.
-3. Kiểm lại occluded ở pp_id7 và 9 theo quan sát P1, Save nếu sửa; các cờ ở pp_id3/14 cần xem thêm trước khi quyết định.
+3. Đã xác nhận occluded=true ở pp_id7/9 trong v4; còn cờ pp_id3/14 cần xem thêm trước khi quyết định.
 4. P1 bổ sung 3 box tin được kèm lý do và tình trạng vật bị thiếu; chưa dùng kết quả khớp tệp làm bằng chứng đã quan sát đúng.
-5. Nếu sửa thêm sau lần bàn giao này, xuất bản mới có hậu tố v4 trở đi, giữ các bản trước để đối chiếu, chạy lại ba phép cost và cập nhật số đo. Bản bàn giao hiện là v3, nội dung trùng v2 nên bảng số đo v2 ở trên vẫn áp dụng.
+5. Nếu sửa thêm, xuất bản mới có hậu tố v5 trở đi, giữ các bản trước để đối chiếu, chạy lại ba phép cost và cập nhật số đo. Bản bàn giao hiện là v4; các bảng cost/hình học v2 bên trên vẫn áp dụng, thuộc tính che khuất dùng trạng thái v4 ở đầu báo cáo.
